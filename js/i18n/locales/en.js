@@ -95,6 +95,7 @@ export default {
       team: 'Team project',
       solo: 'End-to-end development',
       client: 'Real client',
+      delivered: 'Delivered',
     },
   },
   process: {

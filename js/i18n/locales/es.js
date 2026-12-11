@@ -95,6 +95,7 @@ export default {
       team: 'Trabajo en equipo',
       solo: 'Desarrollo integral',
       client: 'Cliente real',
+      delivered: 'Entregado',
     },
   },
   process: {
