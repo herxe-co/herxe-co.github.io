@@ -89,6 +89,7 @@ export default {
     },
     repo: 'View code',
     demo: 'View live',
+    video: 'Watch the video on Instagram',
     tags: {
       academic: 'Academic project',
       personal: 'Personal project',

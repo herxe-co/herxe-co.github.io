@@ -57,6 +57,7 @@ export class ProjectCard {
     const items = [
       project.links.demo && { href: project.links.demo, key: 'projects.demo' },
       project.links.repo && { href: project.links.repo, key: 'projects.repo' },
+      project.links.video && { href: project.links.video, key: 'projects.video' },
     ].filter(Boolean);
 
     if (!items.length) return '';
