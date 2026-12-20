@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: 'HERXE | Software Development',
-    description: 'Websites for businesses with a fixed monthly fee: domain in your name, hosting and changes included. Also online stores, apps and custom software. Free quote on WhatsApp.',
+    description: 'Websites for businesses in Colombia, paid in full or in installments, with monthly support: domain in your name, hosting and changes included. Also online stores, apps and custom software. Free quote on WhatsApp.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -20,7 +20,6 @@ export default {
     plans: 'Plans',
     projects: 'Projects',
     about: 'About',
-    process: 'Process',
     faq: 'FAQ',
     contact: 'Contact',
   },
@@ -93,10 +92,7 @@ export default {
       delivered: 'Delivered',
     },
   },
-  process: {
-    title: 'How we work',
-    intro: 'A clear, structured process that keeps you informed from the first conversation to launch.',
-  },
+
   faq: {
     title: 'Frequently asked questions',
     intro: 'Have another question? Message us and we will be glad to answer it.',

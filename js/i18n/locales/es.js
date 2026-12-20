@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: 'HERXE | Desarrollo de Software',
-    description: 'Páginas web para negocios con mensualidad fija en pesos: dominio a tu nombre, hosting y cambios incluidos. También tiendas en línea, apps y software a medida. Cotización gratis por WhatsApp.',
+    description: 'Páginas web para negocios de Colombia, de contado o en cuotas, con soporte mensual: dominio a tu nombre, hosting y cambios incluidos. También tiendas en línea, apps y software a medida. Cotización gratis por WhatsApp.',
   },
   a11y: {
     skip: 'Saltar al contenido',
@@ -20,7 +20,6 @@ export default {
     plans: 'Planes',
     projects: 'Proyectos',
     about: 'Nosotros',
-    process: 'Proceso',
     faq: 'Preguntas',
     contact: 'Contacto',
   },
@@ -93,10 +92,7 @@ export default {
       delivered: 'Entregado',
     },
   },
-  process: {
-    title: 'Proceso de trabajo',
-    intro: 'Un método claro y ordenado que te mantiene informado desde el primer contacto hasta el lanzamiento.',
-  },
+
   faq: {
     title: 'Preguntas frecuentes',
     intro: '¿Tienes otra consulta? Escríbenos y con gusto la resolvemos.',
