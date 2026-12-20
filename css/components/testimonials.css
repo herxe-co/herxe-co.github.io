@@ -60,3 +60,51 @@
   color: var(--color-accent-ink);
   font-weight: 700;
 }
+
+.testimonial__logo {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 1px var(--color-line-strong);
+  object-fit: cover;
+}
+
+/* Con una sola opinión: frase grande y centrada, sin tarjeta, para que se lea como cita */
+.testimonial:only-child {
+  justify-items: center;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: var(--space-6) 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+.testimonial:only-child .testimonial__quote {
+  font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem) / 1.25 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.testimonial:only-child .testimonial__quote::before {
+  height: 0.7em;
+  font-size: 4.5rem;
+}
+
+.testimonial:only-child .testimonial__author {
+  text-align: left;
+}
+
+/* Celular: centrado como el resto de la página */
+@media (max-width: 560px) {
+  .testimonial {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .testimonial__author {
+    text-align: left;
+  }
+}

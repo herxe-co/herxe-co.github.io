@@ -13,7 +13,7 @@
 }
 
 .about__text {
-  max-width: var(--measure);
+  max-width: 54ch;
   color: var(--color-muted);
 }
 

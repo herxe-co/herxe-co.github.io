@@ -2,22 +2,22 @@ export const faq = Object.freeze([
   {
     q: { es: '¿Cuánto cuesta un proyecto?', en: 'How much does a project cost?' },
     a: {
-      es: 'La inversión depende del alcance: número de secciones y funcionalidades como tienda en línea, formularios o panel administrativo. Tras conocer tu idea, recibes una cotización detallada con el valor exacto, gratis y sin compromiso.',
-      en: 'The investment depends on scope: number of sections and features such as an online store, forms or an admin panel. Once we understand your idea, you receive a detailed quote with the exact price, free and with no obligation.',
+      es: 'Depende de lo que necesite tu negocio; en Planes ves valores de ejemplo. Puedes pagar la página de contado, que sale más barato, o en cuotas, y aparte va un soporte mensual desde $70.000. La cotización es gratis y sin compromiso.',
+      en: 'It depends on what your business needs; the Plans section shows sample prices. You can pay for the site in full, which costs less, or in installments, plus monthly support from COP 70,000. The quote is free, with no obligation.',
     },
   },
   {
     q: { es: '¿Cuánto tiempo toma?', en: 'How long does it take?' },
     a: {
-      es: 'Un sitio web informativo suele estar listo en pocos días; una aplicación o un sistema a la medida, en algunas semanas. El cronograma queda definido en la propuesta.',
-      en: 'An informational website is usually ready in a few days; an app or custom system, in a few weeks. The schedule is defined in the proposal.',
+      es: 'Una página web queda lista en 1 a 3 semanas. Una tienda en línea, una app o un sistema a la medida toman más; el tiempo exacto queda escrito en la propuesta.',
+      en: 'A website is ready in 1 to 3 weeks. An online store, an app or a custom system takes longer; the exact timeline is written in the proposal.',
     },
   },
   {
     q: { es: '¿Necesito tener dominio y hosting?', en: 'Do I need a domain and hosting?' },
     a: {
-      es: 'No es necesario. Te asesoramos en la elección del dominio y el hosting, y los configuramos a tu nombre para que conserves la propiedad.',
-      en: 'No. We advise you on choosing a domain and hosting and set them up in your name so you keep full ownership.',
+      es: 'No. Nosotros los compramos y los manejamos por ti: van incluidos en el soporte mensual, y el dominio queda registrado a tu nombre. No tienes que crear cuentas ni pagar nada en dólares.',
+      en: 'No. We buy and manage them for you: they are included in monthly support, and the domain is registered in your name. You do not need to create accounts or pay anything in dollars.',
     },
   },
   {

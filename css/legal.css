@@ -56,7 +56,9 @@
 
 .legal p,
 .legal li {
+  max-width: 56ch;
   color: var(--color-muted);
+  text-wrap: pretty;
 }
 
 .legal strong {

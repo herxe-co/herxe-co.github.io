@@ -1,5 +1,6 @@
 import { Component } from '../Component.js';
 import { html } from '../../utils/html.js';
+import { safeUrl } from '../../utils/url.js';
 
 // Opiniones de clientes. Si no hay ninguna, no pinta nada y la sección queda oculta.
 
@@ -29,10 +30,12 @@ export class Testimonials extends Component {
               <li class="testimonial">
                 <blockquote class="testimonial__quote">${this.pick(item.quote)}</blockquote>
                 <p class="testimonial__author">
-                  <span class="testimonial__initial" aria-hidden="true">${item.name.charAt(0)}</span>
+                  ${item.logo
+                    ? html`<img class="testimonial__logo" src="${safeUrl(item.logo)}" alt="" width="56" height="56" loading="lazy" decoding="async">`
+                    : html`<span class="testimonial__initial" aria-hidden="true">${item.name.charAt(0)}</span>`}
                   <span>
                     <strong>${item.name}</strong>
-                    <span>${this.pick(item.role)}${item.project ? html`, ${item.project}` : ''}</span>
+                    <span>${this.pick(item.role)}${item.project ? html`, ${this.pick(item.project)}` : ''}</span>
                   </span>
                 </p>
               </li>
