@@ -2,6 +2,7 @@
 
 export const navigation = Object.freeze([
   { href: '#servicios', key: 'nav.services' },
+  { href: '#planes', key: 'nav.plans' },
   { href: '#proyectos', key: 'nav.projects' },
   { href: '#nosotros', key: 'nav.about' },
   { href: '#proceso', key: 'nav.process' },

@@ -1,12 +1,15 @@
-/* Portada asimétrica: texto a la izquierda, ventana de código a la derecha,
+/* Portada de una sola columna: título centrado sobre dos trabajos reales de fondo,
    sobre una cuadrícula tipo plano técnico que se desvanece. */
 
 .hero {
   position: relative;
   isolation: isolate;
   overflow-x: clip; /* el fondo no se desborda a los lados, pero los paneles de las cifras pueden salir hacia abajo */
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
   margin-top: calc(-1 * var(--header-height));
-  padding: calc(var(--header-height) + var(--space-8)) 0 0;
+  padding: calc(var(--header-height) + var(--space-7)) 0 var(--space-8);
 }
 
 .hero__grid-bg {
@@ -35,9 +38,7 @@
 
 .hero__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: center;
+  justify-items: center;
 }
 
 .hero__layout > * {
@@ -46,8 +47,10 @@
 
 .hero__copy {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: var(--space-5);
+  max-width: 56rem;
+  text-align: center;
 }
 
 .hero__badge {
@@ -108,6 +111,7 @@
 
 .hero__title {
   display: grid;
+  justify-items: center;
   font-size: clamp(2.3rem, 1.2rem + 4.2vw, 4.75rem);
   font-weight: 700;
   font-variation-settings: 'wdth' 100;
@@ -134,15 +138,14 @@
   transition: opacity 320ms ease, transform 320ms var(--ease-out), filter 320ms ease;
 }
 
-.hero__rotating.is-leaving,
-.code-window__rotating.is-leaving {
+.hero__rotating.is-leaving {
   opacity: 0;
   transform: translateY(-0.2em);
   filter: blur(5px);
 }
 
 .hero__text {
-  max-width: 50ch;
+  max-width: 52ch;
   color: var(--color-muted);
   font-size: var(--text-lg);
 }
@@ -155,8 +158,9 @@
 }
 
 .hero__trust {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, auto));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2) var(--space-6);
   margin-top: var(--space-2);
   color: var(--color-muted);
@@ -173,85 +177,136 @@
   color: var(--color-accent-ink);
 }
 
-/* Ventana de código */
-.code-window {
+/* Trabajos reales de fondo: dos capturas grandes e inclinadas a los lados,
+   que se desvanecen hacia el centro para que el texto se lea limpio. */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--code-bg);
-  color: var(--code-text);
-  box-shadow: var(--shadow-pop), 0 0 0 1px var(--code-line);
+  pointer-events: none;
 }
 
-.code-window__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--code-line);
+.hero__shot {
+  position: absolute;
+  top: 50%;
+  width: min(46vw, 44rem);
+  height: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 90%), 0 0 0 1px var(--color-line-strong);
+  opacity: 0.6;
 }
 
-.code-window__dots {
-  display: flex;
-  gap: 6px;
+.hero__orbit:nth-child(1) .hero__shot {
+  left: -12vw;
+  transform: translateY(-38%) perspective(1600px) rotateY(24deg) rotate(-6deg);
+  mask-image: linear-gradient(90deg, #000 30%, transparent 92%);
 }
 
-.code-window__dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--code-line);
+.hero__orbit:nth-child(2) .hero__shot {
+  right: -12vw;
+  transform: translateY(-62%) perspective(1600px) rotateY(-24deg) rotate(6deg);
+  mask-image: linear-gradient(270deg, #000 30%, transparent 92%);
 }
 
-.code-window__file {
-  font: 500 var(--text-xs) / 1 var(--font-code);
-  color: var(--code-muted);
+@property --tilt {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
 }
 
-.code-window__body {
-  margin: 0;
-  padding: var(--space-5);
-  overflow-x: auto;
-  font: 400 clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem) / 1.85 var(--font-code);
-  white-space: pre;
+@property --turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
 }
 
-.tok-comment { color: var(--code-muted); }
-.tok-kw { color: var(--code-kw); }
-.tok-key { color: var(--code-key); }
-.tok-str { color: var(--code-str); }
+/* Animación: las dos capturas giran despacio en óvalo alrededor del texto, siempre en lados
+   opuestos. El eje X y el eje Y se mueven por separado con media vuelta de desfase, y eso
+   dibuja el óvalo. Cada captura se inclina hacia el centro según el lado por donde pasa.
+   Con "reducir movimiento" activado se quedan quietas en su lugar. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__orbit,
+  .hero__orbit-y {
+    position: absolute;
+    inset: 0;
+  }
 
-.code-window__rotating {
-  display: inline-block;
-  transition: opacity 320ms ease, transform 320ms var(--ease-out), filter 320ms ease;
+  /* --phase (0 a 1) reparte las capturas a lo largo del óvalo; Hero.js la calcula según
+     cuántas haya. Los valores de aquí son los de antes de que cargue el JavaScript. */
+  .hero__orbit {
+    --orbit-time: 40s;
+    animation: orbit-x var(--orbit-time) ease-in-out infinite alternate;
+    animation-delay: calc(var(--phase, 0) * var(--orbit-time) * -2);
+  }
+
+  .hero__orbit:nth-child(2) { --phase: 0.5; }
+
+  .hero__orbit-y {
+    animation: orbit-y var(--orbit-time) ease-in-out infinite alternate;
+    animation-delay: calc(var(--orbit-time) / -2 + var(--phase, 0) * var(--orbit-time) * -2);
+  }
+
+  .hero__backdrop .hero__orbit:nth-child(n) .hero__shot {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    width: min(40vw, 38rem);
+    transform: translate(-50%, -50%) perspective(1600px) rotateY(var(--tilt, 0deg)) rotate(var(--turn, 0deg));
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  }
+
+  @keyframes orbit-x {
+    from { transform: translateX(-36vw); --tilt: 26deg; --turn: -5deg; }
+    to { transform: translateX(36vw); --tilt: -26deg; --turn: 5deg; }
+  }
+
+  @keyframes orbit-y {
+    from { transform: translateY(-24vh); }
+    to { transform: translateY(26vh); }
+  }
+
+  /* Tableta y celular: óvalo más cerrado y capturas más grandes */
+  @media (max-width: 960px) {
+    .hero__backdrop .hero__orbit:nth-child(n) .hero__shot {
+      width: 72vw;
+    }
+
+    @keyframes orbit-x {
+      from { transform: translateX(-40vw); --tilt: 20deg; --turn: -4deg; }
+      to { transform: translateX(40vw); --tilt: -20deg; --turn: 4deg; }
+    }
+
+    @keyframes orbit-y {
+      from { transform: translateY(-32vh); }
+      to { transform: translateY(34vh); }
+    }
+  }
 }
 
-.code-window__caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 2px;
-  vertical-align: -0.2em;
-  background: var(--code-kw);
-  animation: caret 1.1s steps(1) infinite;
+/* Sin animación solo caben dos capturas quietas, una a cada lado */
+@media (prefers-reduced-motion: reduce) {
+  .hero__orbit:nth-child(n + 3) {
+    display: none;
+  }
 }
 
-@keyframes caret {
-  50% { opacity: 0; }
+/* Velo detrás del texto: oscurece solo el centro */
+.hero__backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 55% at 50% 48%, var(--color-bg) 35%, transparent 100%),
+    linear-gradient(180deg, transparent 70%, var(--color-bg));
 }
 
-.code-window__status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--code-line);
-  color: var(--code-str);
-  font: 500 var(--text-xs) / 1 var(--font-code);
+.is-ready .hero__shot {
+  animation: fade-in 1200ms ease 200ms both;
 }
 
-/* Entrada única de la portada */
-.is-ready .hero__copy > *,
-.is-ready .hero__visual {
+.is-ready .hero__copy > * {
   animation: rise 700ms var(--ease-out) both;
 }
 
@@ -259,7 +314,12 @@
 .is-ready .hero__copy > :nth-child(3) { animation-delay: 120ms; }
 .is-ready .hero__copy > :nth-child(4) { animation-delay: 180ms; }
 .is-ready .hero__copy > :nth-child(5) { animation-delay: 240ms; }
-.is-ready .hero__visual { animation-delay: 300ms; }
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
 
 @keyframes rise {
   from {
@@ -269,13 +329,19 @@
 }
 
 @media (max-width: 960px) {
-  .hero__layout {
-    grid-template-columns: 1fr;
-    gap: var(--space-7);
+  .hero__shot {
+    width: 70vw;
+    opacity: 0.4;
   }
 
-  .code-window {
-    transform: none;
+  .hero__orbit:nth-child(1) .hero__shot {
+    left: -30vw;
+    top: 22%;
+  }
+
+  .hero__orbit:nth-child(2) .hero__shot {
+    right: -30vw;
+    top: 82%;
   }
 }
 
@@ -326,5 +392,30 @@
 
   .hero__trust li {
     gap: var(--space-1);
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero__shot {
+    width: 88vw;
+    opacity: 0.3;
+  }
+
+  .hero__orbit:nth-child(1) .hero__shot {
+    left: -48vw;
+    top: 12%;
+  }
+
+  .hero__orbit:nth-child(2) .hero__shot {
+    right: -48vw;
+    top: 88%;
+  }
+
+  .hero__backdrop::after {
+    background:
+      radial-gradient(70% 45% at 50% 45%, var(--color-bg) 40%, transparent 100%),
+      linear-gradient(180deg, transparent 75%, var(--color-bg));
   }
 }

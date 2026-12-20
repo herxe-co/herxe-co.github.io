@@ -17,19 +17,19 @@ export const commitments = Object.freeze([
     },
   },
   {
-    icon: 'layers',
-    title: { es: 'Calidad de código', en: 'Code quality' },
+    icon: 'box',
+    title: { es: 'Tu página es tuya', en: 'Your site is yours' },
     text: {
-      es: 'Aplicamos principios SOLID y buenas prácticas de ingeniería para que tu solución sea estable, escalable y fácil de mantener.',
-      en: 'We apply SOLID principles and engineering best practices so your solution is stable, scalable and easy to maintain.',
+      es: 'El dominio va registrado a tu nombre y tus datos son tuyos. Si un día decides no seguir, te lo entregamos todo.',
+      en: 'The domain is registered in your name and your data is yours. If you ever decide to leave, we hand everything over.',
     },
   },
   {
-    icon: 'translate',
-    title: { es: 'Atención bilingüe', en: 'Bilingual service' },
+    icon: 'layers',
+    title: { es: 'Hecha para durar', en: 'Built to last' },
     text: {
-      es: 'Comunicación fluida en español e inglés, y sitios disponibles en ambos idiomas para llegar a más clientes.',
-      en: 'Clear communication in Spanish and English, and sites available in both languages to reach more customers.',
+      es: 'Código ordenado y probado, para que tu página siga rápida y estable cuando agregues productos o clientes.',
+      en: 'Clean, tested code, so your site stays fast and stable as you add products or customers.',
     },
   },
 ]);

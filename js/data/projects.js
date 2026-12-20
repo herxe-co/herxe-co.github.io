@@ -12,6 +12,7 @@
 //   emblem    emblema de js/ui/emblems.js y tone su color: 'mint' | 'amber' | 'sky' | 'ink'
 //   device    marco de la vista previa sin captura: 'phone' | 'browser' | 'terminal'
 //   image     imagen de la tarjeta, 1200 × 750 px (null = se muestra el marco con el nombre)
+//   heroImage imagen para el fondo animado de la portada, si debe ser otra distinta de image
 //   links     { repo, demo, video } (null = no se muestra el botón; video = reel o video del proyecto)
 
 export const projects = Object.freeze([
@@ -55,6 +56,7 @@ export const projects = Object.freeze([
     tone: 'sky',
     device: 'browser',
     image: 'assets/projects/web-herxe.webp',
+    heroImage: 'assets/hero/herxe-planes.webp', // la captura de la tarjeta repite el título de la portada
     links: { repo: null, demo: null, video: null },
   },
 ]);

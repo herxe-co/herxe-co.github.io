@@ -25,13 +25,13 @@
 }
 
 .button--primary {
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
   box-shadow: 0 10px 24px -12px var(--color-accent);
 }
 
 .button--primary:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-fill-hover);
   transform: translateY(-1px);
 }
 
@@ -62,7 +62,7 @@
 }
 
 .button--dark:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 

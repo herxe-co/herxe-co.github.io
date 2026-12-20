@@ -2,26 +2,25 @@ import { Component } from '../Component.js';
 import { html } from '../../utils/html.js';
 import { icons } from '../icons.js';
 import { brandMark } from '../brandLogo.js';
-import { codeWindow } from './CodeWindow.js';
-import { statsTicker } from './StatsTicker.js';
+import { safeUrl } from '../../utils/url.js';
 
 export class Hero extends Component {
   #person;
   #brand;
   #words;
   #trustPoints;
-  #stats;
+  #work;
   #whatsApp;
   #createRotator;
   #rotators = [];
 
-  constructor({ person, brand, words, trustPoints, stats, whatsApp, createRotator, ...deps }) {
+  constructor({ person, brand, words, trustPoints, work, whatsApp, createRotator, ...deps }) {
     super(deps);
     this.#person = person;
     this.#brand = brand;
     this.#words = words;
     this.#trustPoints = trustPoints;
-    this.#stats = stats;
+    this.#work = work;
     this.#whatsApp = whatsApp;
     this.#createRotator = createRotator;
   }
@@ -43,7 +42,6 @@ export class Hero extends Component {
               <span class="hero__rotating" data-rotator></span>
               ${this.pick(this.#words).map((word) => html`<span class="hero__sizer">${word}</span>`)}
             </span>
-            <span class="hero__suffix" aria-hidden="true">${this.t('hero.titleSuffix')}</span>
           </h1>
 
           <p class="hero__text">${this.t('hero.text')}</p>
@@ -52,7 +50,7 @@ export class Hero extends Component {
             <a class="button button--primary button--lg" href="${this.#whatsApp.build(this.t('hero.message'))}" target="_blank" rel="noopener noreferrer">
               ${icons.chat()} ${this.t('hero.primary')}
             </a>
-            <a class="arrow-link" href="#proyectos">${this.t('hero.secondary')} ${icons.arrow(18)}</a>
+            <a class="arrow-link" href="#planes">${this.t('hero.secondary')} ${icons.arrow(18)}</a>
           </div>
 
           <ul class="hero__trust">
@@ -60,12 +58,15 @@ export class Hero extends Component {
           </ul>
         </div>
 
-        <div class="hero__visual">
-          ${codeWindow((key) => this.t(key))}
-        </div>
       </div>
 
-      ${statsTicker(this.#stats, { t: (key) => this.t(key), pick: (value) => this.pick(value) })}
+      <div class="hero__backdrop" aria-hidden="true">
+        ${this.#work.map((item) => html`
+          <span class="hero__orbit"><span class="hero__orbit-y">
+            <img class="hero__shot" src="${safeUrl(item.image)}" alt="" width="1200" height="750" decoding="async">
+          </span></span>
+        `)}
+      </div>
     `;
   }
 
@@ -80,5 +81,9 @@ export class Hero extends Component {
       this.#createRotator({ element, words }),
     );
     this.#rotators.forEach((rotator) => rotator.start());
+
+    // Reparte las capturas de fondo a lo largo del óvalo, sean las que sean
+    const orbits = [...this.root.querySelectorAll('.hero__orbit')];
+    orbits.forEach((orbit, index) => orbit.style.setProperty('--phase', String(index / orbits.length)));
   }
 }

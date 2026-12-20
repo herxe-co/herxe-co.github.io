@@ -28,7 +28,7 @@
 }
 
 .floating-contact:hover {
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 
@@ -38,11 +38,24 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-sm);
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 
 .floating-contact:hover .floating-contact__icon {
   background: var(--color-on-accent);
   color: var(--color-accent);
+}
+
+/* Celular: solo el ícono, más pequeño y pegado a la esquina, para no tapar el contenido */
+@media (max-width: 560px) {
+  .floating-contact {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    padding: var(--space-1);
+  }
+
+  .floating-contact__label {
+    display: none;
+  }
 }

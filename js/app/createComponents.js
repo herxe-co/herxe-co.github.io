@@ -15,16 +15,16 @@ import { faq } from '../data/faq.js';
 import { testimonials } from '../data/testimonials.js';
 import { needs } from '../data/needs.js';
 import { heroWords, trustPoints } from '../data/hero.js';
-import { technologyLogos, studiedTechnologies } from '../data/technologies.js';
+import { plans, planIncludes, planSteps, planTerms } from '../data/plans.js';
 import es from '../i18n/locales/es.js';
 import en from '../i18n/locales/en.js';
 import { I18n } from '../i18n/I18n.js';
 import { WhatsAppLinkBuilder } from '../services/WhatsAppLinkBuilder.js';
-import { buildPortfolioStats } from '../services/PortfolioStats.js';
 import { CurrencyState } from '../pricing/CurrencyState.js';
 import { Header } from '../ui/components/Header.js';
 import { Hero } from '../ui/components/Hero.js';
 import { Services } from '../ui/components/Services.js';
+import { Plans } from '../ui/components/Plans.js';
 import { Commitments } from '../ui/components/Commitments.js';
 import { Projects } from '../ui/components/Projects.js';
 import { ProjectCard } from '../ui/components/ProjectCard.js';
@@ -52,17 +52,22 @@ export function createI18n() {
 export function createComponents({ region, i18n, browser, currency = createCurrencyState(), theme = null }) {
   const { person, brand, contact, languages, legal } = siteConfig;
   const whatsApp = new WhatsAppLinkBuilder(contact.whatsapp);
-  const stats = buildPortfolioStats({ projects, technologyLogos, studiedTechnologies, languages });
+  // Fondo animado de la portada: una captura por proyecto que tenga imagen (máximo 6)
+  const heroWork = projects
+    .filter((project) => project.heroImage || project.image)
+    .slice(0, 6)
+    .map((project) => ({ image: project.heroImage ?? project.image }));
 
   const header = new Header({ root: region('site-header'), i18n, brand, navigation, languages, theme });
 
   const components = [
     header,
     new Hero({
-      root: region('inicio'), i18n, person, brand, words: heroWords, trustPoints, stats, whatsApp,
+      root: region('inicio'), i18n, person, brand, words: heroWords, trustPoints, work: heroWork, whatsApp,
       createRotator: browser.createRotator,
     }),
-    new Services({ root: region('servicios'), i18n, services, whatsApp, currency }),
+    new Services({ root: region('servicios'), i18n, services, plans, whatsApp }),
+    new Plans({ root: region('planes'), i18n, plans, includes: planIncludes, steps: planSteps, terms: planTerms, whatsApp }),
     new Projects({ root: region('proyectos'), i18n, projects, card: new ProjectCard({ i18n }) }),
     new About({ root: region('nosotros'), i18n, person, brand }),
     new Testimonials({ root: region('testimonios'), i18n, items: testimonials }),

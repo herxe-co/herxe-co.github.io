@@ -2,10 +2,10 @@ import { Component } from '../Component.js';
 import { html } from '../../utils/html.js';
 import { icons } from '../icons.js';
 import { emblem } from '../emblems.js';
-import { formatPrice } from '../../utils/money.js';
 
 // Explorador de servicios con el patrón de pestañas accesible (flechas, Inicio y Fin).
-// Al cambiar de pestaña o de moneda solo se actualizan atributos y textos: no se repinta el componente.
+// Al cambiar de pestaña solo se actualizan atributos: no se repinta el componente.
+// Aquí no hay precios: cada servicio dice con qué plan se contrata y lleva a la sección de planes.
 
 const KEY_STEPS = Object.freeze({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 });
 
@@ -13,24 +13,18 @@ export class Services extends Component {
   #services;
   #whatsApp;
   #activeId;
-  #currency;
+  #plans;
 
-  constructor({ services, whatsApp, currency, ...deps }) {
+  constructor({ services, plans, whatsApp, ...deps }) {
     super(deps);
     this.#services = services;
+    this.#plans = new Map(plans.map((plan) => [plan.id, plan]));
     this.#whatsApp = whatsApp;
-    this.#currency = currency;
     this.#activeId = services[0]?.id;
-    currency.subscribe(() => this.#refreshPrices());
   }
 
   bindEvents() {
     this.root.addEventListener('click', (event) => {
-      const option = event.target.closest('[data-currency]');
-      if (option) {
-        this.#currency.choose(option.dataset.currency);
-        return;
-      }
       const tab = event.target.closest('[role="tab"]');
       if (tab) this.#select(tab.dataset.service);
     });
@@ -93,7 +87,7 @@ export class Services extends Component {
           <p class="service-panel__fit"><strong>${this.t('services.fit')}:</strong> ${this.pick(service.fit)}</p>
         </div>
         <div class="service-panel__aside">
-          ${service.priceFrom ? this.#price(service.priceFrom) : ''}
+          ${this.#plans.has(service.plan) ? this.#plan(this.#plans.get(service.plan)) : ''}
           <a class="button button--primary service-panel__cta" href="${href}" target="_blank" rel="noopener noreferrer"
             aria-label="${this.t('services.quoteLabel', { service: quote })}">
             ${this.t('services.quote')} ${icons.arrow(18)}
@@ -103,68 +97,17 @@ export class Services extends Component {
     `;
   }
 
-  #price(value) {
-    const code = this.#currency.current(this.i18n.locale);
-    const converted = code !== this.#currency.base;
+  /** Plan con el que se contrata el servicio, sin precio: el precio está solo en la sección de planes. */
+  #plan(plan) {
     return html`
-      <div class="service-panel__price">
-        <span>${this.t('services.priceFrom')}</span>
-        <strong data-price="${value}" title="${this.#conversions(value)}">${this.#priceText(value, code)}</strong>
-        <div class="currency-switch" role="group" aria-label="${this.t('services.viewIn')}"
-          ${this.#currency.hasRates ? '' : 'hidden'}>
-          <span class="currency-switch__label">${this.t('services.viewIn')}</span>
-          ${this.#currency.available().map((option) => html`
-            <button type="button" class="currency-switch__option" data-currency="${option}"
-              aria-pressed="${option === code}">${option}</button>`)}
-        </div>
-        <small class="service-panel__rate" data-rate-note ${converted ? '' : 'hidden'}>
-          ${this.t('services.approx')}
-          <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">${this.t('services.ratesBy')}</a>
-        </small>
-        <small>${this.t('services.priceNote')}</small>
-        <small class="service-panel__payment">${this.t('services.payment')}</small>
+      <div class="service-panel__plan">
+        ${emblem(plan.icon, { size: 32 })}
+        <span class="service-panel__plan-label">${this.t('services.planLabel')}</span>
+        <strong class="service-panel__plan-name">${this.pick(plan.name)}</strong>
+        <p class="service-panel__plan-text">${this.t('services.planNote')}</p>
+        <a class="service-panel__plan-link" href="#planes">${this.t('services.planLink')} ${icons.arrow(16)}</a>
       </div>
     `;
-  }
-
-  #priceText(value, code) {
-    const amount = this.#currency.convert(value, code);
-    const text = formatPrice(amount, code, this.i18n.locale);
-    return code === this.#currency.base ? text : `≈ ${text}`;
-  }
-
-  /** Texto al pasar el cursor: el precio en las demás monedas. */
-  #conversions(value) {
-    if (!this.#currency.hasRates) return '';
-    return this.#currency.available()
-      .map((code) => this.#priceText(value, code))
-      .join(' · ');
-  }
-
-  #refreshPrices() {
-    const code = this.#currency.current(this.i18n.locale);
-    const converted = code !== this.#currency.base;
-    this.root.querySelectorAll('[data-price]').forEach((element) => {
-      const value = Number(element.dataset.price);
-      element.textContent = this.#priceText(value, code);
-      element.title = this.#conversions(value);
-    });
-    this.root.querySelectorAll('.currency-switch').forEach((group) => {
-      if (group.hidden && this.#currency.hasRates) {
-        group.hidden = false;
-        group.querySelectorAll('[data-currency]').forEach((button) => button.remove());
-        for (const option of this.#currency.available()) {
-          group.insertAdjacentHTML('beforeend', html`<button type="button" class="currency-switch__option"
-            data-currency="${option}" aria-pressed="false">${option}</button>`.toString());
-        }
-      }
-      group.querySelectorAll('[data-currency]').forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.currency === code));
-      });
-    });
-    this.root.querySelectorAll('[data-rate-note]').forEach((note) => {
-      note.hidden = !converted;
-    });
   }
 
   #select(id, { focus = false } = {}) {

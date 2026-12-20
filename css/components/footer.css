@@ -44,6 +44,46 @@
   color: var(--color-accent);
 }
 
+/* Secciones en dos columnas para que el pie quede bajo y parejo */
+.site-footer nav ul {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: var(--space-6);
+}
+
+/* Contacto: íconos de WhatsApp, correo, Instagram y GitHub */
+.site-footer ul.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.site-footer a.social-link {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.site-footer a.social-link:hover,
+.site-footer a.social-link:focus-visible {
+  border-color: transparent;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  transform: translateY(-2px);
+}
+
+.site-footer__phone {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
 .site-footer__legal {
   display: flex;
   flex-wrap: wrap;
@@ -67,5 +107,39 @@
 
   .site-footer__brand {
     grid-column: 1 / -1;
+  }
+
+  .site-footer nav ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celular: pie centrado, como el resto de la página */
+@media (max-width: 560px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .site-footer__brand {
+    justify-items: center;
+    margin-inline: auto;
+  }
+
+  .site-footer nav ul {
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    column-gap: var(--space-5);
+  }
+
+  .site-footer ul.site-footer__social {
+    justify-content: center;
+  }
+
+  .site-footer__bottom,
+  .site-footer__legal {
+    justify-content: center;
+    text-align: center;
   }
 }

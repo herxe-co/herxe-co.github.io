@@ -20,6 +20,9 @@
   --color-accent-soft: rgb(76 125 255 / 14%);
   --color-accent-ink: #8AA9FF;   /* acento usado como texto */
   --color-on-accent: #FFFFFF;
+  /* Acento para superficies con texto encima (botones, pasos): cumple 4.5:1 con blanco */
+  --color-accent-fill: #3366F0;
+  --color-accent-fill-hover: #2A5BE0;
   --color-focus: #8AA9FF;
 
   /* Franja destacada (compromisos, contacto) */
@@ -89,7 +92,7 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tema claro: papel cálido, tinta de tierra y el mismo azafrán, más oscuro para que se lea */
+/* Tema claro: papel frío, tinta grafito y el mismo cobalto, más oscuro para que se lea */
 :root[data-theme='light'] {
   color-scheme: light;
 
@@ -106,6 +109,8 @@
   --color-accent-soft: #E6ECFE;
   --color-accent-ink: #2350D4;
   --color-on-accent: #FFFFFF;
+  --color-accent-fill: #2F62F0;
+  --color-accent-fill-hover: #2350D4;
   --color-focus: #2350D4;
 
   --color-band: #11141A;

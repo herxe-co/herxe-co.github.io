@@ -67,6 +67,10 @@
 
 /* Celular: títulos de sección e introducciones centrados */
 @media (max-width: 560px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
   .section-head {
     justify-items: center;
     margin-bottom: var(--space-7);

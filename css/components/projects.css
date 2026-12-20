@@ -45,7 +45,7 @@
 }
 
 .project-filter[aria-pressed='true'] .project-filter__count {
-  background: var(--color-accent);
+  background: var(--color-accent-fill);
   color: var(--color-on-accent);
 }
 

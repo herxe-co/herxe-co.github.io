@@ -1,13 +1,15 @@
-// Contenido de la portada que es una lista (las frases que rotan y los puntos de confianza).
+// Contenido de la portada que es una lista: frases que rotan y puntos de confianza.
+// Las capturas que giran de fondo salen solas de js/data/projects.js (ver createComponents).
 
 export const heroWords = Object.freeze({
-  es: ['páginas web', 'tiendas en línea', 'apps móviles', 'software a medida'],
-  en: ['websites', 'online stores', 'mobile apps', 'custom software'],
+  es: ['tu tienda', 'tu consultorio', 'tu barbería', 'tu restaurante', 'tu empresa'],
+  en: ['your store', 'your clinic', 'your barbershop', 'your restaurant', 'your business'],
 });
 
 export const trustPoints = Object.freeze([
-  { es: 'Cotización gratis y sin compromiso', en: 'Free, no-obligation quote' },
-  { es: 'Comunicación directa durante todo el proyecto', en: 'Direct communication throughout' },
-  { es: 'Avances que puedes revisar', en: 'Progress you can review' },
+  { es: 'Cotización gratis', en: 'Free quote' },
+  { es: 'Dominio a tu nombre', en: 'Domain in your name' },
+  { es: 'Sin pagos en dólares', en: 'No payments in dollars' },
   { es: 'Atención en español e inglés', en: 'Service in Spanish and English' },
 ]);
+

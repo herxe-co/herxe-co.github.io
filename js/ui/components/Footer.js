@@ -2,6 +2,7 @@ import { Component } from '../Component.js';
 import { html } from '../../utils/html.js';
 import { safeUrl } from '../../utils/url.js';
 import { brandLogo } from '../brandLogo.js';
+import { icons } from '../icons.js';
 
 export class Footer extends Component {
   #person;
@@ -40,12 +41,17 @@ export class Footer extends Component {
           </nav>
           <div>
             <h2 class="site-footer__heading">${this.t('footer.contactTitle')}</h2>
-            <ul>
-              <li><a href="${this.#whatsApp.build()}" target="_blank" rel="noopener noreferrer">${whatsapp}</a></li>
-              <li><a href="${safeUrl(`mailto:${email}`)}">${email}</a></li>
-              <li><a href="${safeUrl(this.#brand.instagram)}" target="_blank" rel="noopener noreferrer">Instagram ${this.#brand.instagramHandle}</a></li>
-              ${github ? html`<li><a href="${safeUrl(github)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>` : ''}
+            <ul class="site-footer__social">
+              <li><a class="social-link" href="${this.#whatsApp.build()}" target="_blank" rel="noopener noreferrer"
+                aria-label="WhatsApp ${whatsapp}" title="WhatsApp ${whatsapp}">${icons.whatsapp(22)}</a></li>
+              <li><a class="social-link" href="${safeUrl(`mailto:${email}`)}"
+                aria-label="${this.t('contact.email')}: ${email}" title="${email}">${icons.mail(22)}</a></li>
+              <li><a class="social-link" href="${safeUrl(this.#brand.instagram)}" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram ${this.#brand.instagramHandle}" title="Instagram ${this.#brand.instagramHandle}">${icons.instagram(22)}</a></li>
+              ${github ? html`<li><a class="social-link" href="${safeUrl(github)}" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub" title="GitHub">${icons.github(22)}</a></li>` : ''}
             </ul>
+            <p class="site-footer__phone">${whatsapp}</p>
           </div>
         </div>
         <div class="site-footer__bottom">

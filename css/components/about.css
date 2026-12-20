@@ -23,7 +23,6 @@
   margin: 0;
   padding: var(--space-6);
   border: 1px solid var(--color-line);
-  border-top: 2px solid var(--color-accent);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
