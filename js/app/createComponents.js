@@ -14,7 +14,7 @@ import { faq } from '../data/faq.js';
 import { testimonials } from '../data/testimonials.js';
 import { needs } from '../data/needs.js';
 import { heroWords, trustPoints } from '../data/hero.js';
-import { plans, planIncludes, planSteps, planTerms } from '../data/plans.js';
+import { plans, planIncludes, planTerms } from '../data/plans.js';
 import es from '../i18n/locales/es.js';
 import en from '../i18n/locales/en.js';
 import { I18n } from '../i18n/I18n.js';
@@ -63,7 +63,7 @@ export function createComponents({ region, i18n, browser, theme = null }) {
       createRotator: browser.createRotator,
     }),
     new Services({ root: region('servicios'), i18n, services, plans, whatsApp }),
-    new Plans({ root: region('planes'), i18n, plans, includes: planIncludes, steps: planSteps, terms: planTerms, whatsApp }),
+    new Plans({ root: region('planes'), i18n, plans, includes: planIncludes, terms: planTerms, whatsApp }),
     new Projects({ root: region('proyectos'), i18n, projects, card: new ProjectCard({ i18n }) }),
     new About({ root: region('nosotros'), i18n, person, brand }),
     new Testimonials({ root: region('testimonios'), i18n, items: testimonials }),

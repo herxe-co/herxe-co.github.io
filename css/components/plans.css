@@ -1,227 +1,303 @@
-/* Planes con mensualidad fija.
-   Arriba: cómo se paga, en tres pasos numerados (sin líneas decorativas).
-   Centro: tres planes; el del medio va en cobalto para dar ritmo y foco.
-   Abajo: lo incluido y las condiciones, en dos bloques del mismo alto. */
+/* Planes interactivos.
+   Arriba se elige el plan; abajo se ve solo ese, con "De contado / En cuotas".
+   En cuotas, una barra muestra cómo se reparten los pagos: cada tramo del tamaño de lo que vale. */
 
-/* Cómo se paga */
-.plans-how {
+/* Selector de plan */
+.plan-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin: 0 0 var(--space-7);
-  padding: 0;
-  list-style: none;
-  counter-reset: paso;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-.plans-how__step {
-  position: relative;
+.plan-tab {
   display: grid;
-  align-content: start;
-  gap: var(--space-2);
-  padding-top: var(--space-6);
-  counter-increment: paso;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-/* Punto numerado sobre la línea que une los pasos */
-.plans-how__step::before {
-  content: counter(paso);
-  position: absolute;
-  top: -0.9rem;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: var(--color-accent-fill);
-  color: var(--color-on-accent);
-  font: 700 var(--text-sm) / 1 var(--font-display);
-  box-shadow: 0 0 0 6px var(--color-bg);
+.plan-tab .emblem {
+  grid-row: 1 / 3;
 }
 
-.plans-how__step h3 {
-  font-size: var(--text-lg);
+.plan-tab__name {
+  font: 700 var(--text-lg) / 1.2 var(--font-display);
 }
 
-.plans-how__step p {
-  max-width: 34ch;
+.plan-tab__text {
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
-/* Planes */
-.plans {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: var(--space-4);
+.plan-tab:hover {
+  border-color: var(--color-line-strong);
+  transform: translateY(-2px);
 }
 
-.plan {
+.plan-tab[aria-selected='true'] {
+  border-color: transparent;
+  background: linear-gradient(160deg, #2A5BE0, #1B3A9E);
+  color: #FFFFFF;
+}
+
+.plan-tab[aria-selected='true'] .plan-tab__text {
+  color: rgb(255 255 255 / 88%);
+}
+
+.plan-tab[aria-selected='true'] .emblem {
+  --e-main: #FFFFFF;
+  --e-soft: rgb(255 255 255 / 22%);
+}
+
+/* Panel del plan elegido */
+.plan-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr auto auto auto auto;
-  gap: var(--space-4);
-  padding: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-7);
+  padding: var(--space-7);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 60%),
     var(--color-surface);
 }
 
-/* Curvas de nivel de la marca, muy suaves, en la esquina de cada plan */
-.plan::after {
+/* Curvas de nivel de la marca en la esquina */
+.plan-panel::after {
   content: '';
   position: absolute;
-  inset: -30% -40% auto auto;
+  inset: -35% -25% auto auto;
   z-index: -1;
-  width: 80%;
+  width: 60%;
   aspect-ratio: 1;
   background: url('../../assets/topografia.svg') center / cover no-repeat;
-  opacity: 0.08;
+  opacity: 0.07;
   filter: var(--topo-filter);
 }
 
-.plan__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+@media (prefers-reduced-motion: no-preference) {
+  .plan-panel,
+  .plan-panel__price > * {
+    animation: plan-in 320ms var(--ease-out) both;
+  }
 }
 
-.plan__name {
+@keyframes plan-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.plan-panel__info {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.plan-panel__name {
   font-size: var(--text-xl);
 }
 
-.plan__text {
+.plan-panel__text {
+  max-width: 42ch;
   color: var(--color-muted);
 }
 
-.plan__label {
-  display: block;
-  margin-bottom: var(--space-1);
-  color: var(--color-muted);
-  font-size: var(--text-xs);
-  font-weight: 600;
-}
-
-.plan__price p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+/* De contado / En cuotas */
+.pay-mode {
+  display: grid;
   gap: var(--space-2);
+}
+
+.pay-mode__label {
   color: var(--color-muted);
-}
-
-.plan__price strong {
-  color: var(--color-text);
-  font: 800 clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem) / 1 var(--font-display);
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.plan__setup {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--color-text) 5%, transparent);
-}
-
-.plan__setup p {
+  font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.4;
-  text-wrap: pretty;
 }
 
-.plan__save {
-  display: inline-block;
-  margin-top: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background: var(--color-accent-soft);
-  color: var(--color-accent-ink);
-  font-size: var(--text-xs);
-  font-weight: 700;
+.pay-mode__options {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: calc(var(--radius-lg) + 4px);
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
 }
 
-.plan--featured .plan__save {
-  background: rgb(255 255 255 / 18%);
-  color: #FFFFFF;
+.pay-mode__options button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-/* Soporte mensual: aparte del precio de la página */
-.plan__support {
+.pay-mode__options button:hover {
+  color: var(--color-text);
+}
+
+.pay-mode__options button[aria-pressed='true'] {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
+}
+
+.plan-panel__support {
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
+  max-width: 44ch;
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
-.plan__support .icon {
+.plan-panel__support .icon {
   flex: none;
   margin-top: 0.2em;
   color: var(--color-accent-ink);
 }
 
-.plan--featured .plan__support {
-  color: rgb(255 255 255 / 92%);
+.plan-panel__cta {
+  margin-top: var(--space-2);
 }
 
-.plan--featured .plan__support .icon {
-  color: #FFFFFF;
+/* Precio */
+.plan-panel__price {
+  display: grid;
+  align-content: center;
 }
 
-.plan__cta {
-  justify-content: center;
+.plan-price {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-tint);
+}
+
+.plan-price__label {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.plan-price__value {
+  font: 800 clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem) / 1 var(--font-display);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-price__save {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.plan-price__note {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* Barra de pagos en cuotas */
+.pay-bar {
+  display: flex;
+  gap: var(--space-1);
   width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Plan destacado: cobalto de la marca */
-.plan--featured {
-  border-color: transparent;
-  background:
-    radial-gradient(110% 80% at 100% 0%, rgb(255 255 255 / 16%), transparent 55%),
-    linear-gradient(160deg, #2A5BE0, #1B3A9E);
-  color: var(--color-on-accent);
-  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 80%);
+.pay-bar__part {
+  flex: 1 1 0;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
 }
 
-.plan--featured::after {
-  opacity: 0.18;
-  filter: brightness(0) invert(1);
+.pay-bar__fill {
+  height: 0.75rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-accent) 45%, transparent);
 }
 
-.plan--featured .emblem {
-  --e-main: #FFFFFF;
-  --e-soft: rgb(255 255 255 / 22%);
+.pay-bar__part--first .pay-bar__fill {
+  background: var(--color-accent);
 }
 
-.plan--featured .plan__text,
-.plan--featured .plan__label,
-.plan--featured .plan__price p {
-  color: rgb(255 255 255 / 92%);
+@media (prefers-reduced-motion: no-preference) {
+  .pay-bar__fill {
+    transform-origin: left;
+    animation: pay-grow 500ms var(--ease-out) both;
+  }
+
+  .pay-bar__part:nth-child(2) .pay-bar__fill { animation-delay: 60ms; }
+  .pay-bar__part:nth-child(3) .pay-bar__fill { animation-delay: 120ms; }
+  .pay-bar__part:nth-child(4) .pay-bar__fill { animation-delay: 180ms; }
+  .pay-bar__part:nth-child(5) .pay-bar__fill { animation-delay: 240ms; }
+  .pay-bar__part:nth-child(6) .pay-bar__fill { animation-delay: 300ms; }
+  .pay-bar__part:nth-child(7) .pay-bar__fill { animation-delay: 360ms; }
 }
 
-.plan--featured .plan__price strong {
-  color: #FFFFFF;
+@keyframes pay-grow {
+  from {
+    transform: scaleX(0);
+  }
 }
 
-.plan--featured .plan__setup {
-  background: rgb(0 0 0 / 18%);
+.pay-bar__label {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.button--light {
-  border-color: transparent;
-  background: #FFFFFF;
-  color: #11141A;
+.pay-split {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  margin: var(--space-3) 0 0;
 }
 
-.button--light:hover {
-  background: #E6ECFE;
+.pay-split div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.pay-split dt {
+  color: var(--color-muted);
+}
+
+.pay-split dd {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Lo incluido y las condiciones */
@@ -290,54 +366,101 @@
 }
 
 @media (max-width: 960px) {
-  .plans,
+  /* Una columna: el precio va antes del soporte y del botón */
+  .plan-panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .plan-panel__info {
+    display: contents;
+  }
+
+  .plan-panel__name { order: 1; }
+  .plan-panel__text { order: 2; }
+  .pay-mode { order: 3; }
+  .plan-panel__price { order: 4; }
+  .plan-panel__support { order: 5; }
+  .plan-panel__cta { order: 6; justify-self: start; }
+
   .plans-extra {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 720px) {
-  .plans-how {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  /* Celular: pasos centrados, con el número arriba */
-  .plans-how__step {
-    justify-items: center;
-    padding-top: var(--space-6);
-    text-align: center;
-  }
-
-  .plans-how__step::before {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-}
-
+/* Celular: todo centrado, como el resto de la página */
 @media (max-width: 560px) {
-  .plan,
-  .plans-extra__block {
-    padding: var(--space-5);
+  .plan-tabs {
+    gap: var(--space-2);
   }
 
-  .plan,
-  .plans-extra__block {
+  .plan-tab {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
     text-align: center;
   }
 
-  .plan__head,
-  .plan__price p {
-    justify-content: center;
+  .plan-tab .emblem {
+    grid-row: auto;
   }
 
-  .plan__support {
+  .plan-tab__name {
+    font-size: var(--text-base);
+  }
+
+  .plan-tab__text {
+    display: none;
+  }
+
+  .plan-panel {
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .plan-panel__info,
+  .plan-price {
+    justify-items: center;
+  }
+
+  .plan-panel__support {
     justify-content: center;
     text-align: left;
   }
 
-  /* La lista queda centrada como bloque, con los renglones alineados entre sí */
+  .plan-panel__cta {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .plan-panel > * {
+    justify-self: center;
+  }
+
+  .plan-panel__price {
+    justify-self: stretch;
+  }
+
+  .plan-price {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .plan-price__value {
+    font-size: 2.1rem;
+    white-space: nowrap;
+  }
+
+  .pay-split {
+    text-align: left;
+  }
+
+  .plans-extra__block {
+    padding: var(--space-5);
+    text-align: center;
+  }
+
   .plans-extra__includes {
     justify-items: start;
     width: fit-content;

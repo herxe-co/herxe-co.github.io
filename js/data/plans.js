@@ -10,6 +10,7 @@ export const plans = Object.freeze([
     id: 'presencia',
     icon: 'window',
     name: { es: 'Presencia', en: 'Presence' },
+    short: { es: 'Página informativa o menú', en: 'Info site or menu' },
     text: {
       es: 'Página informativa, menú o catálogo para que te encuentren y te escriban al WhatsApp.',
       en: 'An informational site, menu or catalog so customers find you and message you on WhatsApp.',
@@ -26,6 +27,7 @@ export const plans = Object.freeze([
     icon: 'bag',
     featured: true,
     name: { es: 'Negocio', en: 'Business' },
+    short: { es: 'Web con panel y pedidos', en: 'Site with panel and orders' },
     text: {
       es: 'Web con panel y base de datos: inventario, pedidos o reservas que manejas tú mismo.',
       en: 'A site with an admin panel and database: inventory, orders or bookings you manage yourself.',
@@ -41,6 +43,7 @@ export const plans = Object.freeze([
     id: 'medida',
     icon: 'stack',
     name: { es: 'A medida', en: 'Custom' },
+    short: { es: 'Sistemas y apps', en: 'Systems and apps' },
     text: {
       es: 'Sistemas grandes o con funciones especiales, pensados para cómo trabaja tu negocio.',
       en: 'Larger systems or special features, built around how your business works.',
@@ -60,31 +63,6 @@ export const planIncludes = Object.freeze([
   { es: 'Copias de seguridad', en: 'Backups' },
   { es: 'Soporte por WhatsApp', en: 'WhatsApp support' },
   { es: 'Hasta 2 cambios pequeños al mes: textos, fotos o precios', en: 'Up to 2 small changes a month: text, photos or prices' },
-]);
-
-// Cómo se paga, en tres pasos (va arriba de los planes).
-export const planSteps = Object.freeze([
-  {
-    title: { es: 'Pagas de contado o das la cuota inicial', en: 'Pay in full or make a down payment' },
-    text: {
-      es: 'De contado sale más barato. Si prefieres cuotas, das una parte para empezar a diseñarla y construirla.',
-      en: 'Paying in full costs less. If you prefer installments, you pay a part so we can start designing and building it.',
-    },
-  },
-  {
-    title: { es: 'Publicamos tu página', en: 'We publish your site' },
-    text: {
-      es: 'En 1 a 3 semanas, con tu dominio y hasta 2 rondas de ajustes incluidas.',
-      en: 'In 1 to 3 weeks, on your domain, with up to 2 rounds of changes included.',
-    },
-  },
-  {
-    title: { es: 'La página es tuya', en: 'The site is yours' },
-    text: {
-      es: 'De contado, desde el primer día; en cuotas, al pagar la última. Aparte va el soporte mensual.',
-      en: 'Paid in full, from day one; in installments, after the last one. Monthly support is separate.',
-    },
-  },
 ]);
 
 // Condiciones, al lado de lo incluido.

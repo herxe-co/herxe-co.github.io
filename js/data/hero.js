@@ -2,8 +2,8 @@
 // Las capturas que giran de fondo salen solas de js/data/projects.js (ver createComponents).
 
 export const heroWords = Object.freeze({
-  es: ['tu tienda', 'tu consultorio', 'tu barbería', 'tu restaurante', 'tu empresa'],
-  en: ['your store', 'your clinic', 'your barbershop', 'your restaurant', 'your business'],
+  es: ['tu marca', 'tu tienda', 'tu consultorio', 'tu barbería', 'tu restaurante', 'tu empresa'],
+  en: ['your brand', 'your store', 'your clinic', 'your barbershop', 'your restaurant', 'your business'],
 });
 
 export const trustPoints = Object.freeze([
