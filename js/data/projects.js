@@ -38,6 +38,27 @@ export const projects = Object.freeze([
     links: { repo: null, demo: null, video: 'https://www.instagram.com/reel/DgyVmXbvyHV/' },
   },
   {
+    id: 'andreusmc',
+    title: 'AndreusMC',
+    kind: { es: 'Sitio web para creador de contenido', en: 'Website for a content creator' },
+    category: 'web',
+    tags: ['client', 'delivered', 'solo'],
+    summary: {
+      es: 'Web oficial de AndreusMC, creador de contenido de Minecraft de Puerto Rico: portada animada, redes, últimos videos, eventos y descargas, más las páginas de su serie Sin Armadura y de su app Krea.',
+      en: 'Official website of AndreusMC, a Minecraft content creator from Puerto Rico: animated hero, socials, latest videos, events and downloads, plus pages for his Sin Armadura series and his Krea app.',
+    },
+    role: {
+      es: 'Diseño a la medida en rojo y negro, con estilo Minecraft pero profesional, y desarrollo completo. Los videos y los episodios se actualizan solos desde YouTube, y la página de Krea muestra sola la última versión cada vez que publica en GitHub.',
+      en: 'Custom red-and-black design, Minecraft-styled yet professional, and full development. Videos and episodes update on their own from YouTube, and the Krea page shows the latest version every time he publishes on GitHub.',
+    },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
+    emblem: 'rocket',
+    tone: 'ink',
+    device: 'browser',
+    image: 'assets/projects/andreusmc.webp',
+    links: { repo: null, demo: 'https://andreusmc.pages.dev', video: null },
+  },
+  {
     id: 'web-herxe',
     title: { es: 'Sitio web de HERXE', en: 'HERXE website' },
     kind: { es: 'Sitio web corporativo', en: 'Company website' },
