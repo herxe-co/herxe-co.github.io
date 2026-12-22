@@ -12,7 +12,7 @@
 //   emblem    emblema de js/ui/emblems.js y tone su color: 'mint' | 'amber' | 'sky' | 'ink'
 //   device    marco de la vista previa sin captura: 'phone' | 'browser' | 'terminal'
 //   image     imagen de la tarjeta, 1200 × 750 px (null = se muestra el marco con el nombre)
-//   heroImage imagen para el fondo animado de la portada, si debe ser otra distinta de image
+//   heroImage imagen para el fondo animado de la portada, si debe ser otra distinta de image (null = no sale en la portada)
 //   links     { repo, demo, video } (null = no se muestra el botón; video = reel o video del proyecto)
 
 export const projects = Object.freeze([
@@ -57,6 +57,28 @@ export const projects = Object.freeze([
     device: 'browser',
     image: 'assets/projects/andreusmc.webp',
     links: { repo: null, demo: 'https://andreusmc.pages.dev', video: null },
+  },
+  {
+    id: 'eladio-carrion',
+    title: 'Eladio Carrión Fan Page',
+    kind: { es: 'Web de fan, no oficial', en: 'Unofficial fan site' },
+    category: 'web',
+    tags: ['personal', 'solo'],
+    summary: {
+      es: 'La historia y la discografía de Eladio Carrión en una sola página: cada disco con el color de su carátula, todas sus canciones, sus premios y una portada que cambia al pasar el cursor.',
+      en: 'Eladio Carrión’s story and discography on a single page: each album in the colour of its cover, every song, his awards and a hero that changes as you move the cursor.',
+    },
+    role: {
+      es: 'Proyecto personal hecho desde cero: investigación, diseño y desarrollo, con efectos propios en WebGL, objetos 3D originales y el reproductor oficial de Apple Music.',
+      en: 'A personal project built from scratch: research, design and development, with custom WebGL effects, original 3D objects and the official Apple Music player.',
+    },
+    stack: ['HTML', 'CSS', 'JavaScript', 'WebGL'],
+    emblem: 'rocket',
+    tone: 'amber',
+    device: 'browser',
+    image: 'assets/projects/eladio-carrion.webp',
+    heroImage: null, // proyecto de fan: solo en su tarjeta, no en la portada de la empresa
+    links: { repo: null, demo: 'https://eladio-carrion.pages.dev', video: null },
   },
   {
     id: 'web-herxe',

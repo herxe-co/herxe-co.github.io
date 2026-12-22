@@ -50,7 +50,7 @@ export function createComponents({ region, i18n, browser, theme = null }) {
   const whatsApp = new WhatsAppLinkBuilder(contact.whatsapp);
   // Fondo animado de la portada: una captura por proyecto que tenga imagen (máximo 6)
   const heroWork = projects
-    .filter((project) => project.heroImage || project.image)
+    .filter((project) => project.heroImage !== null && (project.heroImage || project.image))
     .slice(0, 6)
     .map((project) => ({ image: project.heroImage ?? project.image }));
 
