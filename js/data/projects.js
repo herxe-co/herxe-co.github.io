@@ -99,7 +99,7 @@ export const projects = Object.freeze([
     tone: 'sky',
     device: 'browser',
     image: 'assets/projects/web-herxe.webp',
-    heroImage: 'assets/hero/herxe-planes.webp', // la captura de la tarjeta repite el título de la portada
+    heroImage: 'assets/hero/herxe-web.webp', // la captura de la tarjeta repite el título de la portada
     links: { repo: null, demo: null, video: null },
   },
 ]);
