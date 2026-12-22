@@ -77,7 +77,7 @@ export const projects = Object.freeze([
     tone: 'amber',
     device: 'browser',
     image: 'assets/projects/eladio-carrion.webp',
-    heroImage: null, // proyecto de fan: solo en su tarjeta, no en la portada de la empresa
+    heroImage: 'assets/hero/eladio-fanpage.webp', // se ve que es una página de fans, no una foto suya sola
     links: { repo: null, demo: 'https://eladio-carrion.pages.dev', video: null },
   },
   {
