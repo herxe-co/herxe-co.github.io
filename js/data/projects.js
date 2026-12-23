@@ -35,6 +35,7 @@ export const projects = Object.freeze([
     tone: 'ink',
     device: 'phone',
     image: 'assets/projects/vivap.webp',
+    heroImage: 'assets/hero/vivap.webp', // la misma imagen, más centrada: la portada difumina los bordes
     links: { repo: null, demo: null, video: 'https://www.instagram.com/reel/DgyVmXbvyHV/' },
   },
   {
