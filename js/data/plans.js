@@ -68,8 +68,8 @@ export const planIncludes = Object.freeze([
 // Condiciones, al lado de lo incluido.
 export const planTerms = Object.freeze([
   {
-    title: { es: 'Soporte mínimo 6 meses', en: '6-month minimum support' },
-    text: { es: 'Después sigues mes a mes y puedes cancelarlo avisando con 30 días.', en: 'After that it is month to month; cancel with 30 days notice.' },
+    title: { es: 'Sin permanencia', en: 'No long-term commitment' },
+    text: { es: 'El soporte va mes a mes y lo cancelas cuando quieras, avisando con 30 días.', en: 'Support is month to month; cancel anytime with 30 days notice.' },
   },
   {
     title: { es: 'Pago anual: 12 por 10', en: 'Pay yearly: 12 for 10' },
